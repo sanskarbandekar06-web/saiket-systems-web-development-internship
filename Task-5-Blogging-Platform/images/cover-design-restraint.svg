@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4EFE6"/>
+      <stop offset="100%" stop-color="#E7DFD3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgWarm)"/>
+  <circle cx="850" cy="315" r="220" fill="none" stroke="#FF6500" stroke-width="2"/>
+  <circle cx="850" cy="315" r="140" fill="#FF6500" opacity="0.15"/>
+  <rect x="750" y="215" width="200" height="200" fill="none" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <rect x="120" y="100" width="100" height="32" rx="16" fill="#1C1917"/>
+  <text x="170" y="121" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1.5">DESIGN</text>
+  <text x="120" y="240" fill="#1C1917" font-family="'Georgia', serif" font-size="52" font-weight="700">Designing with Restraint</text>
+  <text x="120" y="310" fill="#78716C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="400">The Power of Intentional Editorial Whitespace</text>
+  <line x1="120" y1="370" x2="260" y2="370" stroke="#FF6500" stroke-width="4"/>
+  <text x="120" y="440" fill="#57534E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18">INKSPACE EDITORIAL &#8226; SANSKAR RAVINDRA BANDEKAR &#8226; 4 MIN READ</text>
+</svg>

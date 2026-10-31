@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="INKSPACE — Modern Editorial Blogging Platform &amp; Writing Workspace. Task 5 for the SaiKet Systems Web Development Internship by Sanskar Ravindra Bandekar.">
+  <title>INKSPACE — Editorial Blogging Platform | SaiKet Systems Internship</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Academic Demo Announcement Bar -->
+  <aside class="academic-banner" aria-label="Internship Submission Notice">
+    <div class="banner-inner">
+      <span class="banner-tag">SAIKET SYSTEMS INTERNSHIP</span>
+      <p class="banner-text">
+        <strong>Task 5: INKSPACE Editorial Blogging Platform</strong> &bull; Candidate: <strong>Sanskar Ravindra Bandekar</strong> (ID: <code>SKS/A2/C168188</code>) &bull; Client-Side Data Architecture
+      </p>
+      <span class="banner-badge">Task 5 &bull; Vanilla JS</span>
+    </div>
+  </aside>
+
+  <!-- Main Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <a href="#dashboard" class="brand-logo" id="brand-link" aria-label="INKSPACE Home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+              <path d="M2 2l7.586 7.586"/>
+              <circle cx="11" cy="11" r="2"/>
+            </svg>
+          </span>
+          <div class="logo-text">
+            <span class="logo-name">INKSPACE<span class="accent-dot">.</span></span>
+            <span class="logo-tagline">Editorial Publishing</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li>
+            <button type="button" class="nav-item active" data-nav="dashboard" id="nav-dashboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="posts" data-filter="all" id="nav-all-posts">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span>All Posts</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="posts" data-filter="published" id="nav-published">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              <span>Published</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="posts" data-filter="draft" id="nav-drafts">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>Drafts</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="public-feed" id="nav-public-feed">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>Public Blog</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-reset-demo" title="Restore seed articles in localStorage">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+          <span class="btn-text">Reset Demo Data</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-new-post-header">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New Post</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="drawer-content">
+        <ul class="drawer-nav">
+          <li><button type="button" class="drawer-link active" data-nav="dashboard" id="mob-nav-dashboard">Dashboard</button></li>
+          <li><button type="button" class="drawer-link" data-nav="posts" data-filter="all" id="mob-nav-all-posts">All Posts</button></li>
+          <li><button type="button" class="drawer-link" data-nav="posts" data-filter="published" id="mob-nav-published">Published Articles</button></li>
+          <li><button type="button" class="drawer-link" data-nav="posts" data-filter="draft" id="mob-nav-drafts">Drafts</button></li>
+          <li><button type="button" class="drawer-link" data-nav="public-feed" id="mob-nav-public-feed">Public Reader Blog</button></li>
+        </ul>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-primary btn-block" id="btn-new-post-mobile">+ New Post</button>
+          <button type="button" class="btn btn-outline btn-block" id="btn-reset-demo-mobile">Reset Demo Data</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Workspace Container -->
+  <main class="app-main" id="main-content">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: DASHBOARD OVERVIEW                 -->
+    <!-- ========================================== -->
+    <section class="view-section active" id="view-dashboard" aria-labelledby="dashboard-heading">
+      <div class="section-container">
+        
+        <!-- Welcome Hero Header -->
+        <div class="dashboard-hero">
+          <div class="hero-text-block">
+            <span class="eyebrow-pill">EDITORIAL WORKSPACE</span>
+            <h1 class="hero-title" id="dashboard-heading">Welcome back, Sanskar Ravindra Bandekar</h1>
+            <p class="hero-subtitle">
+              Manage your engineering essays, draft contemporary notes, and publish editorial thought pieces directly to your portfolio readership.
+            </p>
+          </div>
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary" id="btn-dashboard-new-post">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Write New Article</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-dashboard-view-public">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              <span>Explore Public Blog</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metrics Cards Grid (Computed dynamically from actual localStorage data) -->
+        <div class="stats-grid" aria-label="Blogging Platform Metrics">
+          <div class="stat-card" id="card-stat-total">
+            <div class="stat-card-header">
+              <span class="stat-label">TOTAL ARTICLES</span>
+              <span class="stat-icon-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-total-posts">0</div>
+            <div class="stat-footer">All recorded articles in storage</div>
+          </div>
+
+          <div class="stat-card stat-card-success" id="card-stat-published">
+            <div class="stat-card-header">
+              <span class="stat-label">PUBLISHED POSTS</span>
+              <span class="stat-icon-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-published-posts">0</div>
+            <div class="stat-footer">Live &amp; visible in public reader feed</div>
+          </div>
+
+          <div class="stat-card stat-card-warning" id="card-stat-drafts">
+            <div class="stat-card-header">
+              <span class="stat-label">DRAFT POSTS</span>
+              <span class="stat-icon-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-draft-posts">0</div>
+            <div class="stat-footer">Work-in-progress, hidden from readers</div>
+          </div>
+
+          <div class="stat-card" id="card-stat-categories">
+            <div class="stat-card-header">
+              <span class="stat-label">ACTIVE TOPICS</span>
+              <span class="stat-icon-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-categories-count">0</div>
+            <div class="stat-footer">Distinct engineering &amp; design fields</div>
+          </div>
+        </div>
+
+        <!-- Recent Posts Section -->
+        <div class="dashboard-recent-section">
+          <div class="section-subhead">
+            <div>
+              <h2 class="section-title">Recently Updated Articles</h2>
+              <p class="section-description">Quick access to articles recently modified in your workspace.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-view-all-from-dashboard">
+              <span>View All Posts &rarr;</span>
+            </button>
+          </div>
+
+          <div class="recent-posts-list" id="dashboard-recent-posts">
+            <!-- Populated via script.js -->
+          </div>
+        </div>
+
+        <!-- System Storage Notice Card -->
+        <div class="storage-notice-card">
+          <div class="notice-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="notice-content">
+            <h3 class="notice-title">Client-Side Data Architecture Notice</h3>
+            <p class="notice-text">
+              For this academic demonstration of Task 5, INKSPACE uses high-performance browser <code>localStorage</code> (JSON persistence). All article additions, edits, drafts, and deletions persist across page refreshes on this computer. Remote database connectivity is optional per the internship guidelines.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: POST MANAGEMENT & FILTERING        -->
+    <!-- ========================================== -->
+    <section class="view-section" id="view-posts" aria-labelledby="posts-heading" hidden>
+      <div class="section-container">
+        
+        <div class="posts-management-header">
+          <div>
+            <span class="eyebrow-pill">WORKSPACE MANAGEMENT</span>
+            <h1 class="section-title" id="posts-heading">All Articles &amp; Publications</h1>
+            <p class="section-description">Filter, search, review, and modify your platform essays.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-new-post-posts-view">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Create Article</span>
+          </button>
+        </div>
+
+        <!-- Filter, Search, and Sort Toolbar -->
+        <div class="posts-toolbar" role="region" aria-label="Article Filters and Search">
+          
+          <!-- Search Input -->
+          <div class="search-box">
+            <label for="input-search" class="sr-only">Search articles</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="input-search" class="search-input" placeholder="Search by article title or excerpt...">
+            <button type="button" class="search-clear-btn" id="btn-search-clear" aria-label="Clear search query" hidden>&times;</button>
+          </div>
+
+          <!-- Status Filter Tabs -->
+          <div class="status-tabs" role="tablist" aria-label="Status Filter">
+            <button type="button" role="tab" class="status-tab active" data-status="all" id="tab-status-all" aria-selected="true">
+              All <span class="tab-count" id="count-all">0</span>
+            </button>
+            <button type="button" role="tab" class="status-tab" data-status="published" id="tab-status-published" aria-selected="false">
+              Published <span class="tab-count" id="count-published">0</span>
+            </button>
+            <button type="button" role="tab" class="status-tab" data-status="draft" id="tab-status-draft" aria-selected="false">
+              Drafts <span class="tab-count" id="count-draft">0</span>
+            </button>
+          </div>
+
+          <!-- Category and Sort Dropdowns -->
+          <div class="dropdowns-group">
+            <div class="select-wrapper">
+              <label for="select-category-filter" class="sr-only">Filter by Category</label>
+              <select id="select-category-filter" class="filter-select">
+                <option value="all">All Categories</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Web Architecture">Web Architecture</option>
+                <option value="Culture">Culture</option>
+                <option value="Career">Career</option>
+              </select>
+            </div>
+
+            <div class="select-wrapper">
+              <label for="select-sort" class="sr-only">Sort Articles</label>
+              <select id="select-sort" class="filter-select">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="title-asc">Title: A &rarr; Z</option>
+                <option value="title-desc">Title: Z &rarr; A</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Active Filter Indicator Banner (shows when query or filter active) -->
+        <div class="active-filter-indicator" id="active-filter-indicator" hidden>
+          <span class="indicator-text" id="indicator-text">Filtering posts...</span>
+          <button type="button" class="btn-clear-filters" id="btn-clear-filters">Reset All Filters</button>
+        </div>
+
+        <!-- Posts Grid List -->
+        <div class="posts-grid" id="posts-grid" aria-live="polite">
+          <!-- Populated dynamically via script.js -->
+        </div>
+
+        <!-- Empty State Container -->
+        <div class="empty-state-card" id="posts-empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <h3 class="empty-title" id="empty-title">No articles found</h3>
+          <p class="empty-desc" id="empty-desc">There are no articles matching your current filter or search criteria.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-outline" id="btn-empty-clear">Clear Filters</button>
+            <button type="button" class="btn btn-primary" id="btn-empty-new-post">+ Write New Article</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: POST EDITOR (CREATE & EDIT)        -->
+    <!-- ========================================== -->
+    <section class="view-section" id="view-editor" aria-labelledby="editor-heading" hidden>
+      <div class="section-container editor-layout">
+        
+        <!-- Editor Top Navigation / Action Bar -->
+        <div class="editor-header-bar">
+          <button type="button" class="btn-back" id="btn-editor-back" title="Return to previous screen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back</span>
+          </button>
+          
+          <div class="editor-heading-group">
+            <h1 class="editor-heading" id="editor-heading">Create New Article</h1>
+            <span class="editor-mode-badge" id="editor-mode-badge">New Document</span>
+          </div>
+
+          <div class="editor-actions-group">
+            <button type="button" class="btn btn-outline" id="btn-editor-preview">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              <span>Preview</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-save-draft">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>Save as Draft</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-publish-post">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Publish Post</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editor Form -->
+        <form id="editor-form" class="editor-form" novalidate>
+          <input type="hidden" id="editor-post-id" value="">
+          <input type="hidden" id="editor-original-created" value="">
+
+          <!-- Title Field -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="editor-title" class="form-label">Article Title <span class="required" aria-hidden="true">*</span></label>
+              <span class="slug-indicator">Slug: <code id="editor-slug-preview">article-slug</code></span>
+            </div>
+            <input type="text" id="editor-title" class="form-input editor-title-input" placeholder="e.g. Modern CSS Architecture with Container Queries..." required autocomplete="off">
+            <span class="error-hint" id="title-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <!-- Two-column: Category and Cover Image -->
+          <div class="form-row-2col">
+            <div class="form-group">
+              <label for="editor-category" class="form-label">Category <span class="required" aria-hidden="true">*</span></label>
+              <select id="editor-category" class="form-select" required>
+                <option value="">Select a category...</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Web Architecture">Web Architecture</option>
+                <option value="Culture">Culture</option>
+                <option value="Career">Career</option>
+              </select>
+              <span class="error-hint" id="category-error" role="alert" aria-live="assertive"></span>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="editor-cover" class="form-label">Cover Image URL (Optional)</label>
+                <span class="preset-label">Local presets:</span>
+              </div>
+              <input type="url" id="editor-cover" class="form-input" placeholder="https://... or images/cover-css-architecture.svg">
+              <div class="preset-pills-row" aria-label="Preset Cover Images">
+                <button type="button" class="preset-pill" data-preset="images/cover-css-architecture.svg">CSS Arch</button>
+                <button type="button" class="preset-pill" data-preset="images/cover-design-restraint.svg">Design</button>
+                <button type="button" class="preset-pill" data-preset="images/cover-vanilla-js.svg">Vanilla JS</button>
+                <button type="button" class="preset-pill" data-preset="images/cover-editorial-spaces.svg">Editorial</button>
+              </div>
+              <span class="error-hint" id="cover-error" role="alert" aria-live="assertive"></span>
+            </div>
+          </div>
+
+          <!-- Short Excerpt -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="editor-excerpt" class="form-label">Short Excerpt (Overview)</label>
+              <span class="char-counter" id="excerpt-counter">0 / 220 chars</span>
+            </div>
+            <textarea id="editor-excerpt" class="form-textarea form-excerpt-textarea" rows="2" maxlength="220" placeholder="A concise 1-2 sentence preview to engage readers in the feed..."></textarea>
+            <span class="helper-text">Appears on article cards, search results, and public reader previews.</span>
+          </div>
+
+          <!-- Writing Area with Formatting Toolbar -->
+          <div class="form-group editor-main-group">
+            <div class="label-row">
+              <label for="editor-content" class="form-label">Main Article Content <span class="required" aria-hidden="true">*</span></label>
+              <div class="editor-stats-bar">
+                <span id="editor-word-count">0 words</span>
+                <span class="stats-sep">&bull;</span>
+                <span id="editor-read-time">1 min read</span>
+              </div>
+            </div>
+
+            <!-- Formatting Toolbar -->
+            <div class="formatting-toolbar" role="toolbar" aria-label="Text Formatting Controls">
+              <button type="button" class="tool-btn" data-tool="bold" title="Bold (**text**)"><strong>B</strong></button>
+              <button type="button" class="tool-btn" data-tool="italic" title="Italic (*text*)"><em>I</em></button>
+              <span class="tool-sep"></span>
+              <button type="button" class="tool-btn" data-tool="h2" title="Heading 2 (## Heading)">H2</button>
+              <button type="button" class="tool-btn" data-tool="h3" title="Heading 3 (### Heading)">H3</button>
+              <span class="tool-sep"></span>
+              <button type="button" class="tool-btn" data-tool="ul" title="Unordered List (- item)">&bull; List</button>
+              <button type="button" class="tool-btn" data-tool="ol" title="Ordered List (1. item)">1. List</button>
+              <button type="button" class="tool-btn" data-tool="quote" title="Blockquote (&gt; quote)">&ldquo; Quote</button>
+              <button type="button" class="tool-btn" data-tool="code" title="Code Block (```code```)">&lt;/&gt;</button>
+              <button type="button" class="tool-btn" data-tool="hr" title="Horizontal Divider (---)">&mdash;</button>
+            </div>
+
+            <!-- Main Content Writing Textarea -->
+            <textarea id="editor-content" class="form-textarea editor-content-textarea" rows="18" placeholder="Start typing your essay or technical article here...
+
+You can use standard Markdown:
+## Section Headings
+Use **bold text**, *italic emphasis*, bullet points, and `inline code`.
+
+> Editorial blockquotes highlight key insights.
+
+Share code snippets, technical architecture, and design philosophies comfortably." required></textarea>
+            <span class="error-hint" id="content-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <!-- Author attribution & metadata row -->
+          <div class="author-attribution-bar">
+            <div class="author-badge-card">
+              <span class="author-avatar" aria-hidden="true">SB</span>
+              <div class="author-info">
+                <span class="author-name">Sanskar Ravindra Bandekar</span>
+                <span class="author-role">Author &bull; Web Development Intern</span>
+              </div>
+            </div>
+            <div class="editor-bottom-actions">
+              <button type="button" class="btn btn-outline" id="btn-editor-cancel">Cancel &amp; Discard</button>
+              <button type="button" class="btn btn-secondary" id="btn-save-draft-bottom">Save as Draft</button>
+              <button type="button" class="btn btn-primary" id="btn-publish-bottom">Publish Post</button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: POST PREVIEW & EDITORIAL READER    -->
+    <!-- ========================================== -->
+    <section class="view-section" id="view-reader" aria-labelledby="reader-title" hidden>
+      <div class="section-container reader-layout">
+        
+        <!-- Reader Navigation Bar -->
+        <div class="reader-top-nav">
+          <button type="button" class="btn-back" id="btn-reader-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span id="reader-back-text">Back to Workspace</span>
+          </button>
+
+          <div class="reader-actions-right">
+            <span class="status-pill" id="reader-status-pill">Published</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-reader-edit">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span>Edit Article</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Article Reading Container -->
+        <article class="editorial-article">
+          
+          <header class="article-header">
+            <div class="article-meta-top">
+              <span class="category-badge" id="reader-category">Engineering</span>
+              <span class="meta-dot">&bull;</span>
+              <span class="read-time-pill" id="reader-readtime">5 min read</span>
+            </div>
+
+            <h1 class="article-headline" id="reader-title">Article Headline Placeholder</h1>
+
+            <p class="article-dek" id="reader-excerpt">Article excerpt and lead summary paragraph.</p>
+
+            <!-- Byline Box -->
+            <div class="article-byline-card">
+              <div class="byline-avatar">SB</div>
+              <div class="byline-info">
+                <span class="byline-name" id="reader-author">Sanskar Ravindra Bandekar</span>
+                <div class="byline-sub">
+                  <span class="byline-date" id="reader-date">Published on 31 October 2026</span>
+                  <span class="meta-dot">&bull;</span>
+                  <span class="byline-slug">Slug: <code id="reader-slug-val">slug-value</code></span>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Hero Cover Image -->
+          <div class="article-cover-frame" id="reader-cover-frame">
+            <img src="images/cover-css-architecture.svg" alt="Cover Image" id="reader-cover-img" class="article-cover-img">
+          </div>
+
+          <!-- Sanitized Article Content Body -->
+          <div class="article-body-content" id="reader-content-body">
+            <!-- Populated via script.js -->
+          </div>
+
+          <!-- Article Bottom Signoff -->
+          <footer class="article-signoff-card">
+            <div class="signoff-inner">
+              <div class="signoff-avatar">SB</div>
+              <div class="signoff-text">
+                <h4 class="signoff-author">Sanskar Ravindra Bandekar</h4>
+                <p class="signoff-bio">
+                  Web Developer &amp; UI Designer currently completing the SaiKet Systems Web Development Internship. Passionate about clean semantic architectures, accessible systems, and modern editorial digital experiences.
+                </p>
+                <div class="signoff-links">
+                  <span class="internship-ref">Reference ID: <code>SKS/A2/C168188</code></span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-reader-return">Back to All Articles</button>
+                </div>
+              </div>
+            </div>
+          </footer>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: PUBLIC BLOG FEED (ONLY PUBLISHED)  -->
+    <!-- ========================================== -->
+    <section class="view-section" id="view-public-feed" aria-labelledby="public-feed-heading" hidden>
+      <div class="section-container">
+        
+        <!-- Public Masthead -->
+        <div class="public-masthead">
+          <div class="masthead-badge">INKSPACE GAZETTE</div>
+          <h1 class="public-headline" id="public-feed-heading">The Editorial Dispatch</h1>
+          <p class="public-subhead">
+            Essays on frontend engineering, interface craft, and modern web design. Curated and published by Sanskar Ravindra Bandekar.
+          </p>
+          <div class="public-feed-disclaimer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Public Reader View: Only articles with <strong>Published</strong> status appear here. Drafts remain strictly confidential to your workspace.</span>
+          </div>
+        </div>
+
+        <!-- Public Category Filters -->
+        <div class="public-category-filter-row" role="region" aria-label="Filter Public Posts by Category">
+          <button type="button" class="category-pill-btn active" data-pubcategory="all" id="btn-pub-all">All Articles</button>
+          <button type="button" class="category-pill-btn" data-pubcategory="Engineering">Engineering</button>
+          <button type="button" class="category-pill-btn" data-pubcategory="Design">Design</button>
+          <button type="button" class="category-pill-btn" data-pubcategory="Web Architecture">Web Architecture</button>
+          <button type="button" class="category-pill-btn" data-pubcategory="Culture">Culture</button>
+          <button type="button" class="category-pill-btn" data-pubcategory="Career">Career</button>
+        </div>
+
+        <!-- Public Articles Grid -->
+        <div class="public-posts-grid" id="public-posts-grid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODALS: DELETE & RESET DATA CONFIRMATION   -->
+  <!-- ========================================== -->
+
+  <!-- Delete Modal -->
+  <div class="modal-backdrop" id="modal-delete" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title" hidden>
+    <div class="modal-card">
+      <div class="modal-icon modal-icon-danger" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modal-delete-title">Delete Article?</h3>
+        <p class="modal-text">
+          Are you sure you want to permanently delete <strong id="modal-delete-post-title">&ldquo;Post Title&rdquo;</strong>? This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-cancel-delete">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-delete">Delete Article</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Demo Data Modal -->
+  <div class="modal-backdrop" id="modal-reset" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title" hidden>
+    <div class="modal-card">
+      <div class="modal-icon modal-icon-warning" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modal-reset-title">Reset Demo Articles?</h3>
+        <p class="modal-text">
+          This will restore the 4 original demonstration articles written by Sanskar Ravindra Bandekar and replace any modifications currently stored in your browser's <code>localStorage</code>.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btn-cancel-reset">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-reset">Reset to Demo State</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Application Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">INKSPACE<span class="accent-dot">.</span></span>
+          <p class="footer-tagline">"Your ideas deserve a space." A modern editorial writing &amp; publishing platform.</p>
+        </div>
+        <div class="footer-meta-block">
+          <span class="meta-label">CANDIDATE INFORMATION</span>
+          <p class="meta-name">Sanskar Ravindra Bandekar</p>
+          <p class="meta-sub">Candidate Reference ID: <code>SKS/A2/C168188</code> &bull; Remote</p>
+          <p class="meta-sub">Internship: SaiKet Systems Web Development Internship</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright-text">
+          &copy; 2026 INKSPACE &bull; Built with semantic HTML5, modern CSS3, and resilient Vanilla JavaScript. Local JSON persistence.
+        </p>
+        <ul class="footer-nav-list">
+          <li><button type="button" class="footer-link-btn" data-footer-nav="dashboard" id="footer-link-dashboard">Dashboard</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="posts" id="footer-link-posts">All Posts</button></li>
+          <li><button type="button" class="footer-link-btn" data-footer-nav="public-feed" id="footer-link-feed">Public Blog</button></li>
+          <li><button type="button" class="footer-link-btn" id="footer-link-reset">Reset Demo</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

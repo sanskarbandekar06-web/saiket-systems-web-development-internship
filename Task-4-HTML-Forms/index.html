@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FORM/STUDIO — Modern interactive HTML form demonstration with accessible controls, real-time validation, and submission summary. SaiKet Systems Internship Task 4.">
+  <meta name="author" content="Sanskar Ravindra Bandekar (Ref: SKS/A2/C168188)">
+  <title>FORM/STUDIO — Interactive Form Experience | Task 4</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Academic Demonstration Announcement Banner -->
+  <div class="demo-announcement-bar" role="region" aria-label="Academic Disclosure">
+    <span>ACADEMIC DEMONSTRATION &bull; SAIKET SYSTEMS WEB DEVELOPMENT INTERNSHIP &bull; CANDIDATE: SANSKAR RAVINDRA BANDEKAR (REF: <code>SKS/A2/C168188</code>) &bull; TASK 4: HTML FORMS</span>
+  </div>
+
+  <!-- STICKY SITE HEADER & NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+
+      <!-- Text-based Brand Logo -->
+      <a href="#overview" class="brand-logo" aria-label="FORM/STUDIO Homepage">
+        <span class="logo-text">FORM</span>
+        <span class="logo-accent">/</span>
+        <span class="logo-sub">STUDIO</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-container" aria-label="Primary Navigation">
+        <ul class="nav-list" id="nav-list">
+          <li class="nav-item"><a href="#overview" class="nav-link active">Overview</a></li>
+          <li class="nav-item"><a href="#enquiry-form" class="nav-link">Interactive Form</a></li>
+          <li class="nav-item"><a href="#validation-guide" class="nav-link">Validation Rules</a></li>
+          <li class="nav-item"><a href="#elements-guide" class="nav-link">Elements Guide</a></li>
+          <li class="nav-item"><a href="#enquiry-form" class="nav-link nav-btn-highlight">Fill Enquiry &darr;</a></li>
+        </ul>
+
+        <!-- Mobile Hamburger Trigger Button -->
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </nav>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#overview" class="mobile-nav-link active">Overview</a></li>
+        <li><a href="#enquiry-form" class="mobile-nav-link">Interactive Form</a></li>
+        <li><a href="#validation-guide" class="mobile-nav-link">Validation Rules</a></li>
+        <li><a href="#elements-guide" class="mobile-nav-link">Elements Guide</a></li>
+        <li><a href="#enquiry-form" class="mobile-nav-link mobile-btn-highlight">Start Enquiry &darr;</a></li>
+      </ul>
+      <div class="mobile-nav-meta">
+        <span class="mobile-meta-tag">SAIKET SYSTEMS INTERNSHIP &bull; TASK 4</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main id="main-content">
+
+    <!-- 1. HERO SECTION -->
+    <section class="section section-hero" id="overview" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow-badge">INTERACTIVE FORM ARCHITECTURE</span>
+          <h1 class="hero-title" id="hero-heading">
+            Every Great Project Starts With a <span class="text-orange">Conversation.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Explore an interactive demonstration of HTML form elements, validation, and user input handling. Featuring accessible semantic controls, live feedback cues, and structured response summaries.
+          </p>
+
+          <div class="hero-feature-tags">
+            <span class="feat-tag">&bull; Text, Email &amp; Tel Inputs</span>
+            <span class="feat-tag">&bull; Radio Buttons &amp; Checkboxes</span>
+            <span class="feat-tag">&bull; Dropdown Select Menus</span>
+            <span class="feat-tag">&bull; Multiline Textarea</span>
+            <span class="feat-tag">&bull; Real-time Validation Engine</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#enquiry-form" class="btn btn-primary" id="cta-start-form">
+              <span>EXPLORE ENQUIRY FORM</span>
+              <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
+            <a href="#elements-guide" class="btn btn-secondary">
+              <span>VIEW ELEMENTS GUIDE</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MAIN FORM SECTION -->
+    <section class="section section-form" id="enquiry-form" aria-labelledby="form-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow-badge">PROJECT ENQUIRY</span>
+          <h2 class="section-title" id="form-heading">Interactive Project Enquiry Form.</h2>
+          <p class="section-subtitle">
+            Please fill in the project details below. All fields marked with an asterisk (<span class="required" aria-hidden="true">*</span>) are mandatory.
+          </p>
+        </div>
+
+        <div class="form-wrapper">
+
+          <!-- The Enquiry Form -->
+          <form class="enquiry-form" id="project-enquiry-form" novalidate>
+
+            <!-- SECTION A: PERSONAL INFORMATION -->
+            <fieldset class="form-section-fieldset">
+              <legend class="fieldset-legend">
+                <span class="legend-badge">SECTION A</span>
+                <span class="legend-title">Personal Information</span>
+              </legend>
+              <p class="fieldset-desc">Tell us who you are and how our demonstration team can identify you.</p>
+
+              <div class="form-grid-2col">
+                <!-- 1. Full Name -->
+                <div class="form-group" id="group-name">
+                  <label for="full-name" class="form-label">
+                    Full Name <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="text" id="full-name" name="fullName" class="form-control" placeholder="e.g. Sanskar Bandekar" autocomplete="name" required>
+                  <span class="field-hint">Minimum 2 letters, alphabetic format</span>
+                  <span class="field-error" id="name-error" aria-live="polite"></span>
+                </div>
+
+                <!-- 2. Email Address -->
+                <div class="form-group" id="group-email">
+                  <label for="email-address" class="form-label">
+                    Email Address <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="email" id="email-address" name="email" class="form-control" placeholder="e.g. student@saiketsystems.demo" autocomplete="email" required>
+                  <span class="field-hint">Standard format: name@domain.com</span>
+                  <span class="field-error" id="email-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <!-- 3. Phone Number (Optional) -->
+              <div class="form-group" id="group-phone">
+                <label for="phone-number" class="form-label">
+                  Phone Number <span class="optional-tag">(Optional)</span>
+                </label>
+                <input type="tel" id="phone-number" name="phone" class="form-control" placeholder="e.g. +91 98765 43210 or 10 digits" autocomplete="tel">
+                <span class="field-hint">10 to 15 digits; international format supported (+country code)</span>
+                <span class="field-error" id="phone-error" aria-live="polite"></span>
+              </div>
+            </fieldset>
+
+            <!-- SECTION B: PROJECT DETAILS -->
+            <fieldset class="form-section-fieldset">
+              <legend class="fieldset-legend">
+                <span class="legend-badge">SECTION B</span>
+                <span class="legend-title">Project Details</span>
+              </legend>
+              <p class="fieldset-desc">Specify scope, communication preferences, services, budget, and description.</p>
+
+              <div class="form-grid-2col">
+                <!-- 4. Project Type Dropdown -->
+                <div class="form-group" id="group-project-type">
+                  <label for="project-type" class="form-label">
+                    Project Type <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="select-wrapper">
+                    <select id="project-type" name="projectType" class="form-control form-select" required>
+                      <option value="" disabled selected>Select project category...</option>
+                      <option value="Website Design">Website Design</option>
+                      <option value="Frontend Development">Frontend Development</option>
+                      <option value="E-commerce Website">E-commerce Website</option>
+                      <option value="Web Application">Web Application</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <span class="field-hint">Select the closest match for your requirements</span>
+                  <span class="field-error" id="type-error" aria-live="polite"></span>
+                </div>
+
+                <!-- 7. Budget Range Dropdown -->
+                <div class="form-group" id="group-budget">
+                  <label for="budget-range" class="form-label">
+                    Budget Range <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="select-wrapper">
+                    <select id="budget-range" name="budgetRange" class="form-control form-select" required>
+                      <option value="" disabled selected>Select budget range...</option>
+                      <option value="Below ₹5,000">Below ₹5,000</option>
+                      <option value="₹5,000–₹15,000">₹5,000–₹15,000</option>
+                      <option value="₹15,000–₹30,000">₹15,000–₹30,000</option>
+                      <option value="Above ₹30,000">Above ₹30,000</option>
+                    </select>
+                  </div>
+                  <span class="field-hint">Indicative project investment range</span>
+                  <span class="field-error" id="budget-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <!-- 5. Preferred Contact Method (Radio Buttons) -->
+              <div class="form-group" id="group-contact-method">
+                <span class="form-label">
+                  Preferred Contact Method <span class="required" aria-hidden="true">*</span>
+                </span>
+                <span class="field-hint">Select one primary method for communication</span>
+                
+                <div class="radio-pill-group" role="radiogroup" aria-labelledby="group-contact-method">
+                  <label class="radio-card" for="contact-email-radio">
+                    <input type="radio" id="contact-email-radio" name="contactMethod" value="Email" class="radio-input" required>
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-label-text">
+                      <strong>Email</strong>
+                      <small>Asynchronous updates</small>
+                    </span>
+                  </label>
+
+                  <label class="radio-card" for="contact-phone-radio">
+                    <input type="radio" id="contact-phone-radio" name="contactMethod" value="Phone" class="radio-input">
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-label-text">
+                      <strong>Phone</strong>
+                      <small>Direct voice discussion</small>
+                    </span>
+                  </label>
+
+                  <label class="radio-card" for="contact-whatsapp-radio">
+                    <input type="radio" id="contact-whatsapp-radio" name="contactMethod" value="WhatsApp" class="radio-input">
+                    <span class="radio-custom" aria-hidden="true"></span>
+                    <span class="radio-label-text">
+                      <strong>WhatsApp</strong>
+                      <small>Instant messaging</small>
+                    </span>
+                  </label>
+                </div>
+                <span class="field-error" id="contact-method-error" aria-live="polite"></span>
+              </div>
+
+              <!-- 6. Services Required (Checkboxes) -->
+              <div class="form-group" id="group-services">
+                <span class="form-label">
+                  Services Required <span class="required" aria-hidden="true">*</span>
+                </span>
+                <span class="field-hint">Select at least one discipline needed for this project</span>
+
+                <div class="checkbox-pill-grid">
+                  <label class="checkbox-card" for="service-uiux">
+                    <input type="checkbox" id="service-uiux" name="services" value="UI/UX Design" class="checkbox-input">
+                    <span class="checkbox-custom" aria-hidden="true"></span>
+                    <span class="checkbox-label-text">
+                      <strong>UI/UX Design</strong>
+                      <small>Wireframes &amp; Visuals</small>
+                    </span>
+                  </label>
+
+                  <label class="checkbox-card" for="service-responsive">
+                    <input type="checkbox" id="service-responsive" name="services" value="Responsive Web Design" class="checkbox-input">
+                    <span class="checkbox-custom" aria-hidden="true"></span>
+                    <span class="checkbox-label-text">
+                      <strong>Responsive Web Design</strong>
+                      <small>Mobile &amp; Tablet Ready</small>
+                    </span>
+                  </label>
+
+                  <label class="checkbox-card" for="service-frontend">
+                    <input type="checkbox" id="service-frontend" name="services" value="Frontend Development" class="checkbox-input">
+                    <span class="checkbox-custom" aria-hidden="true"></span>
+                    <span class="checkbox-label-text">
+                      <strong>Frontend Development</strong>
+                      <small>HTML5, CSS3 &amp; JavaScript</small>
+                    </span>
+                  </label>
+
+                  <label class="checkbox-card" for="service-maintenance">
+                    <input type="checkbox" id="service-maintenance" name="services" value="Website Maintenance" class="checkbox-input">
+                    <span class="checkbox-custom" aria-hidden="true"></span>
+                    <span class="checkbox-label-text">
+                      <strong>Website Maintenance</strong>
+                      <small>Optimization &amp; Support</small>
+                    </span>
+                  </label>
+                </div>
+                <span class="field-error" id="services-error" aria-live="polite"></span>
+              </div>
+
+              <!-- 8. Project Description (Multiline Textarea) -->
+              <div class="form-group" id="group-description">
+                <div class="label-with-counter">
+                  <label for="project-description" class="form-label">
+                    Project Description <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <span class="char-counter" id="char-counter">0 / 15 min chars</span>
+                </div>
+                <textarea id="project-description" name="projectDescription" class="form-control form-textarea" rows="5" placeholder="Describe project goals, features, target audience, and preferred timelines..." required></textarea>
+                <span class="field-hint">Please provide at least 15 characters of project context</span>
+                <span class="field-error" id="description-error" aria-live="polite"></span>
+              </div>
+
+              <!-- 9. Terms and Conditions Checkbox -->
+              <div class="form-group terms-group" id="group-terms">
+                <label class="terms-label" for="terms-agreement">
+                  <input type="checkbox" id="terms-agreement" name="terms" class="checkbox-input" required>
+                  <span class="checkbox-custom" aria-hidden="true"></span>
+                  <span class="terms-text">
+                    I acknowledge that this is an <strong>academic demonstration project</strong> for the SaiKet Systems Internship, and agree that entered inputs will be processed strictly in local browser memory. <span class="required" aria-hidden="true">*</span>
+                  </span>
+                </label>
+                <span class="field-error" id="terms-error" aria-live="polite"></span>
+              </div>
+
+            </fieldset>
+
+            <!-- FORM ACTIONS (SUBMIT & RESET) -->
+            <div class="form-actions-row">
+              <button type="submit" class="btn btn-primary btn-submit" id="btn-submit">
+                <span>SUBMIT ENQUIRY</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <button type="reset" class="btn btn-secondary btn-reset" id="btn-reset">
+                <span>RESET FORM</span>
+                <span class="btn-icon" aria-hidden="true">&#8634;</span>
+              </button>
+            </div>
+
+            <p class="form-disclosure-note">
+              <strong>Demonstration Privacy Note:</strong> No data is transmitted to an external server or email service. Submissions are verified and rendered locally.
+            </p>
+
+          </form>
+
+          <!-- SUCCESS CONFIRMATION & FORMATTED SUMMARY PANEL (Rendered upon valid submission) -->
+          <div class="confirmation-panel" id="confirmation-panel" aria-hidden="true" hidden>
+            <div class="confirmation-badge-row">
+              <span class="success-icon" aria-hidden="true">&check;</span>
+              <span class="confirmation-tag">SUBMISSION SUCCESSFUL</span>
+            </div>
+            
+            <h3 class="confirmation-heading">Enquiry Successfully Validated!</h3>
+            <p class="confirmation-desc">
+              Your inputs have passed all client-side validation rules. Below is a structured summary of the data captured in this demonstration session.
+            </p>
+
+            <div class="summary-card">
+              <h4 class="summary-title">Captured Enquiry Summary</h4>
+              <dl class="summary-list" id="summary-list">
+                <!-- Dynamically populated via script.js -->
+              </dl>
+            </div>
+
+            <div class="confirmation-academic-note">
+              <p>
+                <strong>Academic Verification Notice:</strong> This demonstration simulates client-side data handling for the SaiKet Systems Web Development Internship. No external transmission or backend email dispatch has occurred.
+              </p>
+            </div>
+
+            <div class="confirmation-actions">
+              <button type="button" class="btn btn-secondary" id="btn-submit-another">
+                <span>SUBMIT ANOTHER ENQUIRY</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. VALIDATION RULES GUIDE SECTION -->
+    <section class="section section-validation" id="validation-guide" aria-labelledby="val-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-badge">RULES ENGINE</span>
+          <h2 class="section-title" id="val-heading">Comprehensive Validation Architecture.</h2>
+          <p class="section-subtitle">
+            The demonstration form implements 8 distinct validation criteria combining native HTML5 constraint attributes with robust vanilla JavaScript checks.
+          </p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <span class="rule-num">01</span>
+            <h4 class="rule-title">Required Text Input</h4>
+            <p class="rule-desc">Verifies non-empty string with minimum 2 alphabetical characters for Full Name.</p>
+          </div>
+
+          <div class="rule-card">
+            <span class="rule-num">02</span>
+            <h4 class="rule-title">Email Format Regex</h4>
+            <p class="rule-desc">Enforces RFC 5322 pattern checking matching standard user@domain.tld formatting.</p>
+          </div>
+
+          <div class="rule-card">
+            <span class="rule-num">03</span>
+            <h4 class="rule-title">Optional Phone Format</h4>
+            <p class="rule-desc">Optional by default, but when provided, validates 10-15 digits with optional + country code.</p>
+          </div>
+
+          <div class="rule-card">
+            <span class="rule-num">04</span>
+            <h4 class="rule-title">Dropdown Selection</h4>
+            <p class="rule-desc">Guarantees that placeholder option is rejected and an actual category/budget is chosen.</p>
+          </div>
+
+          <div class="rule-card">
+            <span class="rule-num">05</span>
+            <h4 class="rule-title">Required Radio Choice</h4>
+            <p class="rule-desc">Enforces mutually exclusive contact channel selection (Email, Phone, WhatsApp).</p>
+          </div>
+
+          <div class="rule-card">
+            <span class="rule-num">06</span>
+            <h4 class="rule-title">At Least 1 Checkbox</h4>
+            <p class="rule-desc">Validates non-empty array across services checkboxes, allowing multi-discipline selection.</p>
+          </div>
+
+          <div class="rule-card">
+            <span class="rule-num">07</span>
+            <h4 class="rule-title">Minimum Message Length</h4>
+            <p class="rule-desc">Requires at least 15 characters of project context with live interactive counter.</p>
+          </div>
+
+          <div class="rule-card">
+            <span class="rule-num">08</span>
+            <h4 class="rule-title">Mandatory Terms Check</h4>
+            <p class="rule-desc">Enforces explicit user agreement with the academic demonstration disclosure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EDUCATIONAL GUIDE SECTION (HTML FORM ELEMENTS EXPLAINED) -->
+    <section class="section section-elements" id="elements-guide" aria-labelledby="elem-heading">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="eyebrow-badge">CURRICULUM BREAKDOWN</span>
+          <h2 class="section-title" id="elem-heading">HTML Form Elements &amp; Attributes Explained.</h2>
+          <p class="section-subtitle">
+            A comprehensive reference covering the foundational HTML elements, structural mechanisms, and native constraint attributes utilized in this task.
+          </p>
+        </div>
+
+        <div class="elements-grid">
+          
+          <!-- Element 1: <input> -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">&lt;input&gt;</code>
+              <span class="elem-role">Void Element</span>
+            </div>
+            <h3 class="elem-name">Single-Line Input Controls</h3>
+            <p class="elem-desc">
+              The fundamental input control whose behavior changes based on its <code>type</code> attribute (e.g. <code>text</code>, <code>email</code>, <code>tel</code>).
+            </p>
+            <pre class="code-snippet"><code>&lt;input type="email" id="email" name="email" required&gt;</code></pre>
+          </article>
+
+          <!-- Element 2: <label> -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">&lt;label&gt;</code>
+              <span class="elem-role">Accessibility Wrapper</span>
+            </div>
+            <h3 class="elem-name">Accessible Field Association</h3>
+            <p class="elem-desc">
+              Associates descriptive text with a control via the <code>for</code> attribute matching the control's <code>id</code>. Greatly expands clickable hit targets.
+            </p>
+            <pre class="code-snippet"><code>&lt;label for="full-name"&gt;Full Name&lt;/label&gt;</code></pre>
+          </article>
+
+          <!-- Element 3: <select> & <option> -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">&lt;select&gt; &amp; &lt;option&gt;</code>
+              <span class="elem-role">Menu List</span>
+            </div>
+            <h3 class="elem-name">Dropdown Menu Selection</h3>
+            <p class="elem-desc">
+              Presents a compact list of options where users can select a single choice from predefined options without taking up vertical canvas space.
+            </p>
+            <pre class="code-snippet"><code>&lt;select id="type" name="type" required&gt;
+  &lt;option value="" disabled&gt;Choose...&lt;/option&gt;
+  &lt;option value="web"&gt;Web Design&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+          </article>
+
+          <!-- Element 4: <textarea> -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">&lt;textarea&gt;</code>
+              <span class="elem-role">Multiline Input</span>
+            </div>
+            <h3 class="elem-name">Freeform Multiline Text</h3>
+            <p class="elem-desc">
+              Permits multiple lines of text with specified rows/cols, useful for essays, comments, and project briefs. Unlike <code>&lt;input&gt;</code>, requires a closing tag.
+            </p>
+            <pre class="code-snippet"><code>&lt;textarea id="desc" name="desc" rows="5"&gt;&lt;/textarea&gt;</code></pre>
+          </article>
+
+          <!-- Element 5: radio -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">type="radio"</code>
+              <span class="elem-role">Single-Choice Control</span>
+            </div>
+            <h3 class="elem-name">Mutually Exclusive Radio Group</h3>
+            <p class="elem-desc">
+              Radio buttons sharing the same <code>name</code> attribute belong to a unified group, ensuring that selecting one automatically deselects all others.
+            </p>
+            <pre class="code-snippet"><code>&lt;input type="radio" name="contact" value="Email"&gt;
+&lt;input type="radio" name="contact" value="Phone"&gt;</code></pre>
+          </article>
+
+          <!-- Element 6: checkbox -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">type="checkbox"</code>
+              <span class="elem-role">Multi-Select Control</span>
+            </div>
+            <h3 class="elem-name">Independent State Toggles</h3>
+            <p class="elem-desc">
+              Enables independent toggling (checked/unchecked). Can be used individually for agreements or in groups for multi-service selection.
+            </p>
+            <pre class="code-snippet"><code>&lt;input type="checkbox" name="services" value="UI"&gt;
+&lt;input type="checkbox" name="services" value="Dev"&gt;</code></pre>
+          </article>
+
+          <!-- Element 7: required -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">required</code>
+              <span class="elem-role">Boolean Attribute</span>
+            </div>
+            <h3 class="elem-name">Mandatory Submission Constraint</h3>
+            <p class="elem-desc">
+              Native HTML5 attribute that halts form submission if the control has no value, triggering browser validation messages and CSS <code>:invalid</code> states.
+            </p>
+            <pre class="code-snippet"><code>&lt;input type="text" id="name" required&gt;</code></pre>
+          </article>
+
+          <!-- Element 8: pattern -->
+          <article class="element-card">
+            <div class="elem-card-header">
+              <code class="elem-tag">pattern</code>
+              <span class="elem-role">Regex Constraint</span>
+            </div>
+            <h3 class="elem-name">Custom Regular Expression Rule</h3>
+            <p class="elem-desc">
+              Specifies a regular expression that the control's value must match to be considered valid, perfect for phone numbers and zip codes.
+            </p>
+            <pre class="code-snippet"><code>&lt;input type="tel" pattern="[0-9]{10}"&gt;</code></pre>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      
+      <div class="footer-brand-col">
+        <a href="#overview" class="brand-logo footer-logo">
+          <span class="logo-text">FORM</span>
+          <span class="logo-accent">/</span>
+          <span class="logo-sub">STUDIO</span>
+        </a>
+        <p class="footer-tagline">
+          Thoughtful forms. Better conversations. An educational and functional HTML form demonstration.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Quick Navigation">
+        <span class="footer-nav-title">Navigation</span>
+        <ul class="footer-nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#enquiry-form">Interactive Form</a></li>
+          <li><a href="#validation-guide">Validation Architecture</a></li>
+          <li><a href="#elements-guide">Elements Guide</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-academic-col">
+        <span class="footer-nav-title">Academic Context</span>
+        <p class="footer-academic-desc">
+          SaiKet Systems Web Development Internship &bull; Task 4 Deliverable.
+        </p>
+        <a href="#overview" class="back-to-top-link" id="back-to-top">
+          <span>BACK TO TOP</span>
+          <span class="arrow-up" aria-hidden="true">&uarr;</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container bottom-bar-container">
+        <p>&copy; 2026 <strong>FORM/STUDIO</strong> &bull; Developed by Sanskar Ravindra Bandekar (<code>SKS/A2/C168188</code>)</p>
+        <p class="bottom-demo-tag">Task 4: Interactive HTML Forms &bull; Academic Demonstration</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

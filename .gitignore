@@ -1,0 +1,35 @@
+# Environment and Secret Files
+.env
+.env.*
+*.secret
+*.pem
+*.key
+*.token
+credentials.json
+
+# Dependencies
+node_modules/
+
+# Testing, Chrome Profiles & Temporary Files
+.chrome*
+*.chrome*
+chrome-profile/
+test-profile/
+*.tmp
+*.log
+audit_*.js
+verify_*.js
+test_*.js
+
+# OS and Editor Directories
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Archive Deliverables
+# Final zip is shared separately via Google Drive; exclude to avoid repository duplication
+*.zip
+Submission/*.zip
+Submission/Saiket-Systems-Internship-Final.zip

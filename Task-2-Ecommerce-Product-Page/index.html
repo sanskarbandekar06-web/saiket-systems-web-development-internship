@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EMBER / STREET — Premium outerwear, contemporary streetwear, and modern winter fashion. Featuring the signature Studio Puffer Jacket.">
+  <meta name="author" content="Sanskar Ravindra Bandekar — Saiket Systems Internship">
+  <title>EMBER / STREET — Studio Puffer Jacket | Premium Outerwear</title>
+
+  <!-- Google Fonts: Syne, Plus Jakarta Sans, Space Grotesk, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Shopping Bag Slide-over Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-heading">
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div class="cart-title-row">
+          <h3 id="cart-heading" class="cart-title">YOUR SHOPPING BAG</h3>
+          <span class="cart-item-count-badge" id="cart-drawer-count">(0)</span>
+        </div>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close shopping bag">✕</button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="cart-shipping-banner">
+        <p class="shipping-text" id="shipping-progress-text">Add items to qualify for complimentary express delivery.</p>
+        <div class="shipping-bar-track">
+          <div class="shipping-bar-fill" id="shipping-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List Container -->
+      <div class="cart-body" id="cart-items-container">
+        <!-- Injected via JavaScript -->
+        <div class="cart-empty-state" id="cart-empty-state">
+          <div class="empty-icon-wrap" aria-hidden="true">🛍</div>
+          <h4>Your bag is currently empty</h4>
+          <p>Explore the Outerwear Edit and discover iconic winter silhouettes.</p>
+          <a href="#featured" class="btn btn-outline" id="cart-shop-now-btn">DISCOVER PIECES →</a>
+        </div>
+      </div>
+
+      <!-- Cart Footer / Subtotal -->
+      <div class="cart-footer" id="cart-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-val" id="cart-subtotal-val">₹0</span>
+        </div>
+        <div class="cart-summary-row sub-row">
+          <span>Estimated Taxes &amp; Shipping</span>
+          <span class="free-pill">Calculated at Step</span>
+        </div>
+        <button type="button" class="btn btn-checkout" id="cart-checkout-btn">
+          <span>PROCEED TO SECURE CHECKOUT</span>
+          <span class="arrow-icon" aria-hidden="true">→</span>
+        </button>
+        <p class="cart-disclaimer">Academic Demonstration Checkout &bull; No Payment Required</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="quickview-modal" id="quickview-modal" aria-hidden="true" role="dialog" aria-labelledby="qv-title">
+    <div class="qv-backdrop" id="qv-backdrop"></div>
+    <div class="qv-dialog">
+      <button class="qv-close-btn" id="qv-close-btn" aria-label="Close product preview">✕</button>
+      <div class="qv-content" id="qv-content">
+        <!-- Injected dynamically via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PAGE WRAPPER (CONTINUOUS RADIANT ORANGE FASHION CAMPAIGN) -->
+  <div class="page-wrapper">
+
+    <!-- Academic Demonstration Store Banner -->
+    <div class="demo-announcement-bar" role="region" aria-label="Academic Disclosure">
+      <span>ACADEMIC DEMONSTRATION STORE &bull; SAIKET SYSTEMS INTERNSHIP (REF: SKS/A2/C168188) &bull; FICTIONAL BRAND FOR EVALUATION ONLY</span>
+    </div>
+
+    <!-- 1. HERO SECTION: EXACT REPRODUCTION OF APPROVED REFERENCE -->
+    <header class="hero-section" id="hero">
+      <div class="hero-container">
+
+        <!-- Floating Rounded Campaign Panel -->
+        <div class="campaign-panel">
+
+          <!-- Panel Top Minimal Navigation -->
+          <nav class="panel-nav" aria-label="Primary Brand Navigation">
+            <!-- Left: Logo -->
+            <a href="#hero" class="brand-logo" aria-label="EMBER / STREET Homepage">
+              <span class="logo-ember">EMBER</span>
+              <span class="logo-slash"> / </span>
+              <span class="logo-street">STREET</span>
+            </a>
+
+            <!-- Center: Translucent Pill Menu -->
+            <div class="pill-nav-wrapper">
+              <ul class="pill-nav">
+                <li><a href="#hero" class="pill-nav-link active">PUFFER JACKET</a></li>
+                <li><a href="#featured" class="pill-nav-link">ALL PRODUCTS</a></li>
+                <li><a href="#story" class="pill-nav-link">ABOUT US</a></li>
+                <li><a href="#footer" class="pill-nav-link">CONTACT</a></li>
+              </ul>
+            </div>
+
+            <!-- Right: Wishlist & Bag Actions -->
+            <div class="nav-actions">
+              <button type="button" class="action-circle-btn" id="wishlist-btn" aria-label="View Wishlist" title="Wishlist">
+                <span class="icon-heart">♡</span>
+                <span class="action-count" id="wishlist-count">0</span>
+              </button>
+              <button type="button" class="action-circle-btn" id="bag-btn" aria-label="View Shopping Bag" title="Shopping Bag">
+                <span class="icon-bag">🛍</span>
+                <span class="action-count" id="bag-count">0</span>
+              </button>
+
+              <!-- Mobile Hamburger Trigger -->
+              <button type="button" class="mobile-hamburger" id="mobile-hamburger" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Mobile Nav Dropdown -->
+          <div class="mobile-menu-drawer" id="mobile-menu-drawer" aria-hidden="true">
+            <ul class="mobile-menu-links">
+              <li><a href="#hero" class="mobile-link active">PUFFER JACKET</a></li>
+              <li><a href="#featured" class="mobile-link">ALL PRODUCTS</a></li>
+              <li><a href="#story" class="mobile-link">ABOUT US</a></li>
+              <li><a href="#specs" class="mobile-link">SPECIFICATIONS</a></li>
+              <li><a href="#gallery" class="mobile-link">STUDIO GALLERY</a></li>
+              <li><a href="#footer" class="mobile-link">CONTACT &amp; CARE</a></li>
+            </ul>
+          </div>
+
+          <!-- Hero Main Content Grid -->
+          <div class="hero-grid">
+
+            <!-- Hero Left: Controls, Headlines, CTA, Socials -->
+            <div class="hero-left">
+              <!-- Carousel Controls -->
+              <div class="hero-carousel-nav" aria-label="Product Slider Controls">
+                <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Previous style variant">‹</button>
+                <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Next style variant">›</button>
+              </div>
+
+              <!-- Main Editorial Headline -->
+              <div class="hero-copy-block">
+                <h1 class="hero-headline">
+                  <span>STAND OUT</span>
+                  <span class="headline-light">WITHOUT TRYING.</span>
+                </h1>
+                <p class="hero-body">
+                  It's not just about staying warm. It's about stepping outside and instantly feeling confident, comfortable, and completely yourself.
+                </p>
+              </div>
+
+              <!-- CTA Button -->
+              <div class="hero-cta-wrap">
+                <a href="#featured" class="btn btn-pill-white" id="hero-get-look-btn">
+                  <span>Get the look</span>
+                  <span class="arrow-glyph" aria-hidden="true">›</span>
+                </a>
+              </div>
+
+              <!-- Lower-Left Social Links -->
+              <div class="hero-social-links" aria-label="Social Channels">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Dribbble">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"></path><path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"></path><path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"></path></svg>
+                </a>
+                <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Behance">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.74 13.3c.7 0 1.25-.13 1.63-.38.39-.26.58-.65.58-1.18 0-.46-.16-.81-.48-1.04-.32-.23-.79-.35-1.42-.35H5.4v2.95h2.34zm.27 4.38c.84 0 1.48-.17 1.93-.5.44-.34.66-.84.66-1.5 0-.58-.2-1.02-.6-1.32-.4-.3-.97-.45-1.72-.45H5.4v3.77h2.61zM11.9 14.5c0 1.34-.45 2.4-1.35 3.19-.9.78-2.14 1.17-3.72 1.17H2.5V8h5.36c1.5 0 2.68.35 3.54 1.05.86.7 1.29 1.64 1.29 2.82 0 .74-.18 1.37-.53 1.88-.36.5-.87.87-1.53 1.1.84.22 1.48.65 1.93 1.28.45.63.68 1.42.68 2.37zm8.38.16h-4.32c.07.65.3 1.15.7 1.49.4.34.92.51 1.55.51.52 0 .97-.1 1.34-.31.37-.2.63-.44.78-.71h1.59c-.27.7-.77 1.3-1.5 1.77-.73.47-1.63.7-2.7.7-1.34 0-2.42-.4-3.23-1.21-.81-.8-1.22-1.93-1.22-3.37 0-1.46.4-2.6 1.2-3.41.8-.82 1.88-1.23 3.25-1.23 1.39 0 2.48.42 3.27 1.26.79.84 1.19 2.01 1.19 3.5v.6zm-1.63-1.27c-.05-.58-.26-1.03-.63-1.35-.37-.32-.86-.48-1.47-.48-.58 0-1.06.16-1.44.48-.38.32-.61.77-.69 1.35h4.23zM15.5 6.2h4.5v1.2h-4.5V6.2z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hero Center: Floating Product Centerpiece & Tagline -->
+            <div class="hero-center">
+              <div class="product-stage">
+                <!-- Warm ambient glow ring -->
+                <div class="stage-glow" aria-hidden="true"></div>
+
+                <!-- Primary Floating Puffer Jacket Photography -->
+                <div class="hero-image-wrapper">
+                  <img src="images/jacket-orange-main.png" alt="Studio Puffer Jacket in Vibrant Orange" class="hero-product-image" id="hero-main-jacket-img">
+                  <!-- Contact Shadow Beneath Jacket -->
+                  <div class="product-shadow" aria-hidden="true"></div>
+                </div>
+
+                <!-- Color Variant Swatches (Directly switches jacket visual) -->
+                <div class="hero-color-picker" aria-label="Available Colors">
+                  <button type="button" class="color-swatch-btn active" data-color="orange" data-img="images/jacket-orange-main.png" title="Vibrant Orange" aria-label="Vibrant Orange colorway"></button>
+                  <button type="button" class="color-swatch-btn" data-color="black" data-img="images/puffer-black-front.jpg" title="Obsidian Black" aria-label="Obsidian Black colorway"></button>
+                  <button type="button" class="color-swatch-btn" data-color="cream" data-img="images/puffer-cream-front.jpg" title="Bone Cream" aria-label="Bone Cream colorway"></button>
+                </div>
+              </div>
+
+              <!-- Brand Tagline at Center Bottom -->
+              <p class="hero-center-tagline">Confidence, wrapped in warmth.</p>
+            </div>
+
+            <!-- Hero Right: Pricing, Size Selection, CTA, Alt Thumbnail -->
+            <div class="hero-right">
+              <!-- Pricing & Badge -->
+              <div class="hero-price-card">
+                <span class="hero-product-subtitle">STUDIO PUFFER JACKET</span>
+                <div class="price-row">
+                  <span class="price-current" id="hero-price-val">₹4,999</span>
+                  <span class="price-original">₹6,999</span>
+                  <span class="badge-discount">29% OFF</span>
+                </div>
+              </div>
+
+              <!-- Size Selection -->
+              <div class="hero-size-block">
+                <span class="size-heading">Choose your size:</span>
+                <div class="size-pill-row" role="radiogroup" aria-label="Select Size">
+                  <button type="button" class="size-circle-btn" role="radio" aria-checked="false" data-size="S">S</button>
+                  <button type="button" class="size-circle-btn active" role="radio" aria-checked="true" data-size="M">M</button>
+                  <button type="button" class="size-circle-btn" role="radio" aria-checked="false" data-size="L">L</button>
+                  <button type="button" class="size-circle-btn" role="radio" aria-checked="false" data-size="XL">XL</button>
+                </div>
+              </div>
+
+              <!-- Stock Availability Indicator -->
+              <div class="availability-indicator" aria-label="Availability Status">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>In Stock &bull; Ships in 24 Hours</span>
+              </div>
+
+              <!-- Quantity & Add to Bag Interaction -->
+              <div class="hero-purchase-actions">
+                <div class="qty-selector" aria-label="Item quantity">
+                  <button type="button" class="qty-step-btn" id="hero-qty-minus" aria-label="Decrease quantity">−</button>
+                  <span class="qty-display" id="hero-qty-display">1</span>
+                  <button type="button" class="qty-step-btn" id="hero-qty-plus" aria-label="Increase quantity">+</button>
+                </div>
+
+                <button type="button" class="btn btn-add-cart" id="hero-add-to-bag">
+                  <span>ADD TO BAG</span>
+                  <span class="arrow-icon" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <!-- Lower-Right Alternate Edition Thumbnail (Black Jacket) -->
+              <div class="hero-alt-preview" id="hero-alt-preview" title="Switch to Obsidian Black Edition">
+                <div class="alt-thumb-box">
+                  <img src="images/jacket-black-thumb.png" alt="Alternate Obsidian Black Edition" class="alt-thumb-img">
+                </div>
+                <div class="alt-text-meta">
+                  <span class="alt-title">Obsidian Black Edition</span>
+                  <span class="alt-action">Click to preview ›</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 2. SECTION 1 — FEATURED COLLECTION (THE OUTERWEAR EDIT) -->
+    <section class="section section-collection" id="featured" aria-labelledby="heading-featured">
+      <div class="content-container">
+        <!-- Section Header -->
+        <div class="section-heading-row">
+          <div class="heading-col">
+            <span class="eyebrow-tag">CURATED WINTER SILHOUETTES</span>
+            <h2 class="section-headline" id="heading-featured">THE OUTERWEAR EDIT.</h2>
+          </div>
+          <p class="section-subtext">
+            Architectural volumes, weather-sealed technical textiles, and signature warm-amber streetwear palettes designed for maximum urban versatility.
+          </p>
+        </div>
+
+        <!-- 3 Premium Product Cards Grid -->
+        <div class="products-grid">
+
+          <!-- Product Card 1: Studio Puffer Jacket -->
+          <article class="product-card" data-product-id="puffer-orange">
+            <div class="card-media-box">
+              <span class="card-pill-badge badge-sale">29% OFF</span>
+              <button type="button" class="card-wishlist-toggle" aria-label="Add Studio Puffer Jacket to Wishlist">♡</button>
+              <img src="images/puffer-orange-front.jpg" alt="Studio Puffer Jacket in Vibrant Orange" class="card-img">
+              <div class="card-quickview-overlay">
+                <button type="button" class="btn btn-quickview" data-quickview="puffer-orange">QUICK VIEW ↗</button>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="card-meta-top">
+                <span class="card-category">Down Outerwear</span>
+                <span class="card-color-count">3 Colours</span>
+              </div>
+              <h3 class="card-title">Studio Puffer Jacket</h3>
+              <div class="card-price-row">
+                <span class="card-price">₹4,999</span>
+                <span class="card-old-price">₹6,999</span>
+              </div>
+              <button type="button" class="btn btn-card-add" data-add-id="puffer-orange" data-title="Studio Puffer Jacket" data-price="4999" data-color="Orange" data-img="images/puffer-orange-front.jpg">
+                ADD TO BAG +
+              </button>
+            </div>
+          </article>
+
+          <!-- Product Card 2: Urban Oversized Hoodie -->
+          <article class="product-card" data-product-id="hoodie-black">
+            <div class="card-media-box">
+              <span class="card-pill-badge badge-new">NEW IN</span>
+              <button type="button" class="card-wishlist-toggle" aria-label="Add Urban Oversized Hoodie to Wishlist">♡</button>
+              <img src="images/hoodie-oversized.jpg" alt="Urban Oversized Streetwear Hoodie in Charcoal Black" class="card-img">
+              <div class="card-quickview-overlay">
+                <button type="button" class="btn btn-quickview" data-quickview="hoodie-black">QUICK VIEW ↗</button>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="card-meta-top">
+                <span class="card-category">Heavyweight Fleece</span>
+                <span class="card-color-count">500 GSM</span>
+              </div>
+              <h3 class="card-title">Urban Oversized Hoodie</h3>
+              <div class="card-price-row">
+                <span class="card-price">₹2,899</span>
+                <span class="card-old-price">₹3,999</span>
+              </div>
+              <button type="button" class="btn btn-card-add" data-add-id="hoodie-black" data-title="Urban Oversized Hoodie" data-price="2899" data-color="Charcoal Black" data-img="images/hoodie-oversized.jpg">
+                ADD TO BAG +
+              </button>
+            </div>
+          </article>
+
+          <!-- Product Card 3: Essential Winter Jacket -->
+          <article class="product-card" data-product-id="parka-burnt">
+            <div class="card-media-box">
+              <span class="card-pill-badge badge-best">BESTSELLER</span>
+              <button type="button" class="card-wishlist-toggle" aria-label="Add Essential Winter Jacket to Wishlist">♡</button>
+              <img src="images/winter-parka-burnt.jpg" alt="Essential Technical Winter Jacket in Burnt Orange" class="card-img">
+              <div class="card-quickview-overlay">
+                <button type="button" class="btn btn-quickview" data-quickview="parka-burnt">QUICK VIEW ↗</button>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="card-meta-top">
+                <span class="card-category">Stormproof Parka</span>
+                <span class="card-color-count">10k Waterproof</span>
+              </div>
+              <h3 class="card-title">Essential Winter Jacket</h3>
+              <div class="card-price-row">
+                <span class="card-price">₹5,499</span>
+                <span class="card-old-price">₹7,499</span>
+              </div>
+              <button type="button" class="btn btn-card-add" data-add-id="parka-burnt" data-title="Essential Winter Jacket" data-price="5499" data-color="Burnt Orange" data-img="images/winter-parka-burnt.jpg">
+                ADD TO BAG +
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 2 — BRAND STORY (BUILT FOR EVERY KIND OF WEATHER) -->
+    <section class="section section-story" id="story" aria-labelledby="heading-story">
+      <div class="content-container">
+        <div class="story-panel">
+          <!-- Story Media Left -->
+          <div class="story-image-wrap">
+            <img src="images/brand-story-campaign.jpg" alt="EMBER / STREET Editorial Fashion Campaign" class="story-campaign-img">
+            <div class="story-image-badge">
+              <span class="badge-num">2026</span>
+              <span class="badge-lbl">WINTER CAMPAIGN</span>
+            </div>
+          </div>
+
+          <!-- Story Narrative Right -->
+          <div class="story-content">
+            <span class="eyebrow-tag">THE MANIFESTO</span>
+            <h2 class="section-headline" id="heading-story">BUILT FOR EVERY KIND OF WEATHER.</h2>
+            
+            <blockquote class="story-lead-quote">
+              "We believe everyday essentials should never feel ordinary. EMBER / STREET combines expressive design, everyday comfort, and functional outerwear."
+            </blockquote>
+
+            <p class="story-paragraph">
+              Born from the friction between harsh sub-zero temperatures and high-energy urban streets, our garments reject monotonous winter dressing. Every panel is tailored with ergonomic precision, pairing down-cluster warmth with bold architectural volume that holds its shape.
+            </p>
+
+            <!-- 3 Brand Pillars -->
+            <div class="brand-pillars-grid">
+              <div class="pillar-item">
+                <span class="pillar-num">01</span>
+                <h4 class="pillar-title">Architectural Volume</h4>
+                <p class="pillar-desc">Puffed segmented silhouettes engineered for elevated street proportions.</p>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">02</span>
+                <h4 class="pillar-title">Thermal Insulation</h4>
+                <p class="pillar-desc">Lightweight down-fill baffles delivering high heat retention without physical bulk.</p>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-num">03</span>
+                <h4 class="pillar-title">Urban Weatherproofing</h4>
+                <p class="pillar-desc">DWR-coated technical ripstop textiles resisting wind, sleet, and urban moisture.</p>
+              </div>
+            </div>
+
+            <div class="story-cta-row">
+              <a href="#specs" class="btn btn-outline-light">EXPLORE CONSTRUCTION &amp; DETAILS →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 3 — PRODUCT DETAILS & SPECIFICATIONS -->
+    <section class="section section-specs" id="specs" aria-labelledby="heading-specs">
+      <div class="content-container">
+        <div class="section-heading-center">
+          <span class="eyebrow-tag">PRECISION CRAFTSMANSHIP</span>
+          <h2 class="section-headline" id="heading-specs">STUDIO PUFFER SPECIFICATIONS.</h2>
+          <p class="section-subtext">
+            Every seam, zipper baffle, and insulation chamber is constructed to rigorous outerwear standards.
+          </p>
+        </div>
+
+        <!-- Interactive Spec Tabs -->
+        <div class="spec-tabs-card">
+          <div class="spec-tabs-nav" role="tablist" aria-label="Product Specifications Tabs">
+            <button type="button" class="spec-tab-btn active" role="tab" aria-selected="true" id="tab-overview" aria-controls="panel-overview">Overview</button>
+            <button type="button" class="spec-tab-btn" role="tab" aria-selected="false" id="tab-features" aria-controls="panel-features">Key Features</button>
+            <button type="button" class="spec-tab-btn" role="tab" aria-selected="false" id="tab-specs" aria-controls="panel-specs">Technical Specs</button>
+          </div>
+
+          <div class="spec-tab-panels">
+            <!-- Tab Panel 1: Overview -->
+            <div class="spec-tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="overview-grid">
+                <div class="overview-copy">
+                  <h3 class="panel-inner-title">Contemporary Puffer Jacket Designed for Comfort &amp; Everyday Styling</h3>
+                  <p class="overview-text">
+                    The Studio Puffer Jacket serves as the foundational anchor of the EMBER / STREET winter collection. Combining an oversized stand-up collar with horizontal quilted baffling, it balances striking contemporary runway aesthetics with relaxed, effortless wearability.
+                  </p>
+                  <p class="overview-text">
+                    Engineered with durable technical ripstop nylon treated with an environmental water-repellent finish, it sheds light snow and damp conditions while maintaining comfortable breathability during urban transit.
+                  </p>
+                  <div class="overview-badges">
+                    <span class="feat-pill">700 Fill Power Down</span>
+                    <span class="feat-pill">Ripstop Nylon Weave</span>
+                    <span class="feat-pill">Dual-Way Waterproof Zipper</span>
+                  </div>
+                </div>
+                <div class="overview-highlight-card">
+                  <span class="card-eyebrow">DESIGNED IN MUMBAI &bull; 2026 EDITION</span>
+                  <p class="highlight-quote">"Engineered to elevate the simplest outfit with bold proportion and lightweight insulating warmth."</p>
+                  <span class="highlight-author">— EMBER Design Studio</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Panel 2: Features -->
+            <div class="spec-tab-panel" id="panel-features" role="tabpanel" aria-labelledby="tab-features" hidden>
+              <div class="features-list-grid">
+                <div class="feature-card">
+                  <span class="feature-icon" aria-hidden="true">✦</span>
+                  <div class="feature-info">
+                    <h4 class="feature-title">Padded Segmented Construction</h4>
+                    <p class="feature-desc">Individually filled down baffles eliminate cold spots and optimize heat trapping across all core zones.</p>
+                  </div>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon" aria-hidden="true">✦</span>
+                  <div class="feature-info">
+                    <h4 class="feature-title">Full Waterproof Front Zip</h4>
+                    <p class="feature-desc">Custom matte black polyurethane coated coil zipper keeps wind and damp out with smooth two-way access.</p>
+                  </div>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon" aria-hidden="true">✦</span>
+                  <div class="feature-info">
+                    <h4 class="feature-title">High Protective Collar</h4>
+                    <p class="feature-desc">Microfleece-lined storm collar shields the neck and chin without requiring an uncomfortable bulky scarf.</p>
+                  </div>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon" aria-hidden="true">✦</span>
+                  <div class="feature-info">
+                    <h4 class="feature-title">Deep Fleece-Lined Side Pockets</h4>
+                    <p class="feature-desc">Concealed zippered hip pockets lined with brushed thermal knit to keep hands warm and devices secure.</p>
+                  </div>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon" aria-hidden="true">✦</span>
+                  <div class="feature-info">
+                    <h4 class="feature-title">Adjustable Hem Bungee System</h4>
+                    <p class="feature-desc">Dual internal cinch toggles allow seamless transition between a cropped boxy profile and relaxed silhouette.</p>
+                  </div>
+                </div>
+                <div class="feature-card">
+                  <span class="feature-icon" aria-hidden="true">✦</span>
+                  <div class="feature-info">
+                    <h4 class="feature-title">Everyday Winter Styling</h4>
+                    <p class="feature-desc">Effortlessly layers over hoodies, thermal knitwear, and technical cargo pants for street-ready styling.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Panel 3: Technical Specifications Table -->
+            <div class="spec-tab-panel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
+              <div class="specs-table-wrap">
+                <table class="specs-table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Product Category</th>
+                      <td>Premium Winter Outerwear / Puffer Jacket</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shell &amp; Lining Material</th>
+                      <td>100% Recycled Technical Ripstop Nylon (40D DWR Finish)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Insulation Fill</th>
+                      <td>700 Fill-Power Sustainably Sourced Grey Duck Down (90/10)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Fit Profile</th>
+                      <td>Relaxed Contemporary Boxy Cut (True to Size)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Available Sizes</th>
+                      <td>Small (S), Medium (M), Large (L), Extra Large (XL)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Colourways</th>
+                      <td>Vibrant Orange (Signature), Obsidian Black, Bone Cream</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Weight &amp; Origin</th>
+                      <td>680 grams (Size M) &bull; Designed in India &bull; Academic Internship Project</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 4 — INTERACTIVE PRODUCT GALLERY (STUDIO PERSPECTIVES) -->
+    <section class="section section-gallery" id="gallery" aria-labelledby="heading-gallery">
+      <div class="content-container">
+        <div class="section-heading-row">
+          <div class="heading-col">
+            <span class="eyebrow-tag">MULTI-PERSPECTIVE STUDIO VIEW</span>
+            <h2 class="section-headline" id="heading-gallery">STUDIO PERSPECTIVES.</h2>
+          </div>
+          <p class="section-subtext">
+            Switch between studio angles to inspect garment volume, baffle alignment, articulated sleeve cuts, and macro technical textiles.
+          </p>
+        </div>
+
+        <div class="gallery-showcase">
+          <!-- Main Display Viewport -->
+          <div class="gallery-main-frame">
+            <img src="images/puffer-orange-front.jpg" alt="Studio Puffer Jacket - Front View" class="gallery-active-img" id="gallery-active-img">
+            <div class="gallery-angle-label" id="gallery-angle-label">FRONT PERSPECTIVE</div>
+          </div>
+
+          <!-- Interactive Thumbnail Switchers -->
+          <div class="gallery-thumbs-row" role="tablist" aria-label="Studio Angle Thumbnails">
+            <button type="button" class="gallery-thumb-btn active" role="tab" aria-selected="true" data-img="images/puffer-orange-front.jpg" data-angle="FRONT PERSPECTIVE">
+              <img src="images/puffer-orange-front.jpg" alt="Front angle thumbnail">
+              <span class="thumb-caption">01 Front</span>
+            </button>
+            <button type="button" class="gallery-thumb-btn" role="tab" aria-selected="false" data-img="images/puffer-orange-back.jpg" data-angle="BACK PERSPECTIVE">
+              <img src="images/puffer-orange-back.jpg" alt="Back angle thumbnail">
+              <span class="thumb-caption">02 Back</span>
+            </button>
+            <button type="button" class="gallery-thumb-btn" role="tab" aria-selected="false" data-img="images/puffer-orange-side.jpg" data-angle="PROFILE PERSPECTIVE">
+              <img src="images/puffer-orange-side.jpg" alt="Side angle thumbnail">
+              <span class="thumb-caption">03 Profile</span>
+            </button>
+            <button type="button" class="gallery-thumb-btn" role="tab" aria-selected="false" data-img="images/puffer-fabric-detail.jpg" data-angle="MACRO FABRIC &amp; ZIPPER">
+              <img src="images/puffer-fabric-detail.jpg" alt="Fabric detail thumbnail">
+              <span class="thumb-caption">04 Texture</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 5 — CUSTOMER EXPERIENCE & ASSURANCE -->
+    <section class="section section-experience" id="experience" aria-labelledby="heading-exp">
+      <div class="content-container">
+        <div class="section-heading-center">
+          <span class="eyebrow-tag">WHITE-GLOVE SERVICE</span>
+          <h2 class="section-headline" id="heading-exp">THE EMBER COMMITMENT.</h2>
+          <p class="section-subtext">Demonstration fulfillment standards designed for modern luxury e-commerce (Academic simulated policies).</p>
+        </div>
+
+        <div class="service-cards-grid">
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">✈</div>
+            <h3 class="service-title">Complimentary Dispatch</h3>
+            <p class="service-body">Simulated carbon-neutral express shipping on mock domestic orders over ₹2,999 with demonstration tracking.</p>
+            <span class="service-tag">SIMULATED DISPATCH</span>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">↺</div>
+            <h3 class="service-title">14-Day Seamless Exchanges</h3>
+            <p class="service-body">Simulated 14-day exchange policy for academic interface evaluation. No actual courier returns are scheduled.</p>
+            <span class="service-tag">ACADEMIC POLICY</span>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">🔒</div>
+            <h3 class="service-title">Encrypted Checkout</h3>
+            <p class="service-body">Demonstration shopping architecture protected with 256-bit encryption standards and privacy controls.</p>
+            <span class="service-tag">SECURE DEMO</span>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">💬</div>
+            <h3 class="service-title">Outerwear Concierge</h3>
+            <p class="service-body">Interactive styling concierge simulation for sizing, weather ratings, and layer pairings.</p>
+            <span class="service-tag">MOCK CONCIERGE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION 6 — YOU MAY ALSO LIKE (COMPLETE THE WARDROBE) -->
+    <section class="section section-recommendations" id="recommendations" aria-labelledby="heading-recs">
+      <div class="content-container">
+        <div class="section-heading-row">
+          <div class="heading-col">
+            <span class="eyebrow-tag">STYLE PAIRINGS</span>
+            <h2 class="section-headline" id="heading-recs">COMPLETE THE WARDROBE.</h2>
+          </div>
+          <p class="section-subtext">
+            Streetwear staples engineered to pair seamlessly with the Studio Puffer Jacket.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <!-- Complementary 1: Beanie -->
+          <article class="product-card" data-product-id="beanie-orange">
+            <div class="card-media-box">
+              <span class="card-pill-badge badge-essential">ESSENTIAL</span>
+              <button type="button" class="card-wishlist-toggle" aria-label="Add Ribbed Street Beanie to Wishlist">♡</button>
+              <img src="images/beanie-ribbed.jpg" alt="Ribbed Street Beanie in Burnt Orange" class="card-img">
+              <div class="card-quickview-overlay">
+                <button type="button" class="btn btn-quickview" data-quickview="beanie-orange">QUICK VIEW ↗</button>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="card-meta-top">
+                <span class="card-category">Accessories</span>
+                <span class="card-color-count">100% Merino</span>
+              </div>
+              <h3 class="card-title">Ribbed Street Beanie</h3>
+              <div class="card-price-row">
+                <span class="card-price">₹999</span>
+                <span class="card-old-price">₹1,499</span>
+              </div>
+              <button type="button" class="btn btn-card-add" data-add-id="beanie-orange" data-title="Ribbed Street Beanie" data-price="999" data-color="Burnt Orange" data-img="images/beanie-ribbed.jpg">
+                ADD TO BAG +
+              </button>
+            </div>
+          </article>
+
+          <!-- Complementary 2: Cargo Pants -->
+          <article class="product-card" data-product-id="cargo-black">
+            <div class="card-media-box">
+              <span class="card-pill-badge badge-tech">TECHWEAR</span>
+              <button type="button" class="card-wishlist-toggle" aria-label="Add Insulated Cargo Pants to Wishlist">♡</button>
+              <img src="images/cargo-pants-black.jpg" alt="Insulated Cargo Pants in Charcoal Black" class="card-img">
+              <div class="card-quickview-overlay">
+                <button type="button" class="btn btn-quickview" data-quickview="cargo-black">QUICK VIEW ↗</button>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="card-meta-top">
+                <span class="card-category">Pants &amp; Bottoms</span>
+                <span class="card-color-count">Ripstop Twill</span>
+              </div>
+              <h3 class="card-title">Insulated Cargo Pants</h3>
+              <div class="card-price-row">
+                <span class="card-price">₹3,299</span>
+                <span class="card-old-price">₹4,499</span>
+              </div>
+              <button type="button" class="btn btn-card-add" data-add-id="cargo-black" data-title="Insulated Cargo Pants" data-price="3299" data-color="Charcoal Black" data-img="images/cargo-pants-black.jpg">
+                ADD TO BAG +
+              </button>
+            </div>
+          </article>
+
+          <!-- Complementary 3: Thermal Fleece -->
+          <article class="product-card" data-product-id="fleece-cream">
+            <div class="card-media-box">
+              <span class="card-pill-badge badge-layer">MID-LAYER</span>
+              <button type="button" class="card-wishlist-toggle" aria-label="Add Heavyweight Thermal Fleece to Wishlist">♡</button>
+              <img src="images/thermal-fleece-cream.jpg" alt="Heavyweight Thermal Fleece Pullover in Bone Cream" class="card-img">
+              <div class="card-quickview-overlay">
+                <button type="button" class="btn btn-quickview" data-quickview="fleece-cream">QUICK VIEW ↗</button>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="card-meta-top">
+                <span class="card-category">Thermal Knitwear</span>
+                <span class="card-color-count">Polar-Sherpa 380G</span>
+              </div>
+              <h3 class="card-title">Heavyweight Thermal Fleece</h3>
+              <div class="card-price-row">
+                <span class="card-price">₹2,499</span>
+                <span class="card-old-price">₹3,499</span>
+              </div>
+              <button type="button" class="btn btn-card-add" data-add-id="fleece-cream" data-title="Heavyweight Thermal Fleece" data-price="2499" data-color="Bone Cream" data-img="images/thermal-fleece-cream.jpg">
+                ADD TO BAG +
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECTION 7 — LUXURY DARK-BROWN / BURNT-ORANGE FOOTER -->
+    <footer class="site-footer" id="footer">
+      <div class="content-container">
+        
+        <!-- Newsletter Subscription Block -->
+        <div class="footer-newsletter-card">
+          <div class="newsletter-text">
+            <span class="nl-eyebrow">THE EMBER INNER CIRCLE</span>
+            <h3 class="nl-title">EARLY ACCESS TO NEW DROPS</h3>
+            <p class="nl-desc">Subscribe for secret runway releases, winter editorial previews, and exclusive invite-only drop codes.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="nl-input-row">
+              <input type="email" id="nl-email" placeholder="Enter your email address" required autocomplete="email" aria-label="Your email address">
+              <button type="submit" class="btn btn-nl-submit">JOIN DROP LIST →</button>
+            </div>
+            <span class="nl-feedback" id="nl-feedback" aria-live="polite"></span>
+          </form>
+        </div>
+
+        <!-- Footer Columns -->
+        <div class="footer-grid">
+          <!-- Col 1: Brand & Tagline -->
+          <div class="footer-col brand-col">
+            <div class="brand-logo footer-logo">
+              <span class="logo-ember">EMBER</span>
+              <span class="logo-slash"> / </span>
+              <span class="logo-street">STREET</span>
+            </div>
+            <p class="footer-brand-desc">
+              Expressive streetwear, architectural outerwear, and contemporary winter essentials designed for the unapologetic.
+            </p>
+            <div class="footer-tagline-badge">
+              <span>Confidence, wrapped in warmth.</span>
+            </div>
+          </div>
+
+          <!-- Col 2: Collections -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">COLLECTIONS</h4>
+            <ul class="footer-links">
+              <li><a href="#hero">Studio Puffer Jacket</a></li>
+              <li><a href="#featured">The Outerwear Edit</a></li>
+              <li><a href="#featured">Urban Hoodies</a></li>
+              <li><a href="#recommendations">Modular Cargo Pants</a></li>
+              <li><a href="#recommendations">Winter Accessories</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Brand Story -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">COMPANY</h4>
+            <ul class="footer-links">
+              <li><a href="#story">About EMBER / STREET</a></li>
+              <li><a href="#story">Our Design Manifesto</a></li>
+              <li><a href="#specs">Technical Down Sourcing</a></li>
+              <li><a href="#experience">Sustainability &amp; Care</a></li>
+              <li><a href="#experience">Stockists &amp; Studios</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Customer Care -->
+          <div class="footer-col">
+            <h4 class="footer-col-title">CUSTOMER CARE</h4>
+            <ul class="footer-links">
+              <li><a href="#specs">Interactive Sizing Guide</a></li>
+              <li><a href="#experience">Complimentary Shipping</a></li>
+              <li><a href="#experience">14-Day Easy Returns</a></li>
+              <li><a href="mailto:support@emberstreet.demo">Direct Concierge Support</a></li>
+              <li><a href="#specs">Fabric &amp; Care Instructions</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom-bar">
+          <p class="footer-copy">
+            &copy; 2026 <strong>EMBER / STREET</strong>. All rights reserved.
+          </p>
+          <p class="academic-note">
+            <strong>Academic Demonstration</strong> &bull; Saiket Systems Web Development Internship &bull; Candidate: Sanskar Ravindra Bandekar (Ref: <code>SKS/A2/C168188</code>)
+          </p>
+          <a href="#hero" class="back-top-link" id="back-top-link">
+            <span>BACK TO TOP ↑</span>
+          </a>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

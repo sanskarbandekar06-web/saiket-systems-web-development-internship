@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NAV/STUDIO — Modern, accessible navigation menu demonstration website created for SaiKet Systems Web Development Internship Task 3.">
+  <meta name="author" content="Sanskar Ravindra Bandekar (Ref: SKS/A2/C168188)">
+  <title>NAV/STUDIO — Modern Navigation Menu Demonstration | Task 3</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Toast Container for Interactive Feedback -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Academic Demonstration Announcement Banner -->
+  <div class="demo-announcement-bar" role="region" aria-label="Academic Disclosure">
+    <span>ACADEMIC DEMONSTRATION &bull; SAIKET SYSTEMS WEB DEVELOPMENT INTERNSHIP &bull; CANDIDATE: SANSKAR RAVINDRA BANDEKAR (REF: <code>SKS/A2/C168188</code>) &bull; TASK 3: NAVIGATION MENU</span>
+  </div>
+
+  <!-- STICKY SITE HEADER & NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+
+      <!-- Text-based Brand Logo -->
+      <a href="#home" class="brand-logo" aria-label="NAV/STUDIO Home">
+        <span class="logo-text">NAV</span>
+        <span class="logo-accent">/</span>
+        <span class="logo-sub">STUDIO</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-container" aria-label="Primary Navigation">
+        <ul class="nav-list" id="nav-list">
+          <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="#portfolio" class="nav-link">Portfolio</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link nav-btn-highlight">Contact</a></li>
+        </ul>
+
+        <!-- Mobile Hamburger Trigger Button -->
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
+      </nav>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link active">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#services" class="mobile-nav-link">Services</a></li>
+        <li><a href="#portfolio" class="mobile-nav-link">Portfolio</a></li>
+        <li><a href="#contact" class="mobile-nav-link mobile-btn-highlight">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-meta">
+        <span class="mobile-meta-tag">SAIKET SYSTEMS INTERNSHIP &bull; TASK 3</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE SECTIONS -->
+  <main id="main-content">
+
+    <!-- 1. HOME SECTION -->
+    <section class="section section-home" id="home" aria-labelledby="home-title">
+      <div class="container">
+        <div class="home-hero-grid">
+          
+          <div class="home-content">
+            <span class="eyebrow-badge">INTERACTIVE WAYFINDING DEMO</span>
+            <h1 class="hero-title" id="home-title">
+              Navigate Through <span class="text-orange">Better Experiences.</span>
+            </h1>
+            <p class="hero-desc">
+              Navigation is the structural backbone of digital interfaces. This demonstration illustrates clean HTML anchor linking, accessible hierarchy, visible focus states, and seamless cross-section wayfinding built with modern web foundations.
+            </p>
+            <div class="hero-actions">
+              <a href="#about" class="btn btn-primary">
+                <span>EXPLORE ARCHITECTURE</span>
+                <span class="btn-arrow" aria-hidden="true">&darr;</span>
+              </a>
+              <a href="#services" class="btn btn-secondary">
+                <span>VIEW SERVICES</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Anchor Jump Card Panel -->
+          <div class="home-visual">
+            <div class="nav-preview-card">
+              <div class="preview-card-header">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="preview-title">Quick Section Index</span>
+              </div>
+              <div class="preview-links-grid">
+                <a href="#about" class="preview-link-item">
+                  <span class="item-num">01</span>
+                  <div class="item-text">
+                    <strong>About Navigation</strong>
+                    <span>Wayfinding principles &amp; accessibility</span>
+                  </div>
+                  <span class="item-arrow">&rarr;</span>
+                </a>
+                <a href="#services" class="preview-link-item">
+                  <span class="item-num">02</span>
+                  <div class="item-text">
+                    <strong>Frontend Services</strong>
+                    <span>Web design, development, responsiveness</span>
+                  </div>
+                  <span class="item-arrow">&rarr;</span>
+                </a>
+                <a href="#portfolio" class="preview-link-item">
+                  <span class="item-num">03</span>
+                  <div class="item-text">
+                    <strong>Portfolio Work</strong>
+                    <span>Demonstration project entries</span>
+                  </div>
+                  <span class="item-arrow">&rarr;</span>
+                </a>
+                <a href="#contact" class="preview-link-item item-highlight">
+                  <span class="item-num">04</span>
+                  <div class="item-text">
+                    <strong>Get in Touch</strong>
+                    <span>Communication &amp; demonstration form</span>
+                  </div>
+                  <span class="item-arrow">&rarr;</span>
+                </a>
+              </div>
+              <div class="preview-card-footer">
+                <span class="pulse-indicator"></span>
+                <span>All anchors target validated document IDs</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section class="section section-about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="eyebrow-badge">WHY NAVIGATION MATTERS</span>
+          <h2 class="section-title" id="about-title">The Science of Digital Wayfinding.</h2>
+          <p class="section-subtitle">
+            Clear, intuitive website navigation removes cognitive load, helping users orient themselves instantly and transition across content without friction.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Column 1: Principles Narrative -->
+          <div class="about-narrative-card">
+            <h3 class="card-heading">Intentional Information Hierarchy</h3>
+            <p class="card-text">
+              Every website tells a spatial story. When navigation menus are clear and predictable, visitors understand where they currently stand, what content exists, and how to reach their intended destination in a single click.
+            </p>
+            <p class="card-text">
+              By pairing semantic HTML5 hyperlinks (<code>&lt;a href="#id"&gt;</code>) with distinct visual cues, we provide reliable signposts that work equally well for mouse interactions, keyboard navigation, and screen reader assistive technologies.
+            </p>
+            <div class="quote-callout">
+              <p>"Good navigation is invisible when working properly, but indispensable for a delightful user experience."</p>
+            </div>
+          </div>
+
+          <!-- Column 2: Core Tenets -->
+          <div class="about-tenets-col">
+            <div class="tenet-card">
+              <div class="tenet-icon" aria-hidden="true">&sect;</div>
+              <div class="tenet-body">
+                <h4 class="tenet-title">Semantic Anchor Structures</h4>
+                <p class="tenet-desc">Direct in-page fragment identifiers preserve browser history, allow bookmarking, and maintain native document flow.</p>
+              </div>
+            </div>
+
+            <div class="tenet-card">
+              <div class="tenet-icon" aria-hidden="true">&infin;</div>
+              <div class="tenet-body">
+                <h4 class="tenet-title">Visual State Feedback</h4>
+                <p class="tenet-desc">Hover transitions, keyboard focus outlines, and active scroll indicators reassure users at every touchpoint.</p>
+              </div>
+            </div>
+
+            <div class="tenet-card">
+              <div class="tenet-icon" aria-hidden="true">&#9881;</div>
+              <div class="tenet-body">
+                <h4 class="tenet-title">Fluid Responsive Resilience</h4>
+                <p class="tenet-desc">Uncompromised tap targets and collapsible drawer interfaces engineered specifically for mobile handheld viewports.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section class="section section-services" id="services" aria-labelledby="services-title">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow-badge">CAPABILITIES</span>
+          <h2 class="section-title" id="services-title">Structured Frontend Services.</h2>
+          <p class="section-subtitle">
+            Essential disciplines required to craft modern, accessible, and high-performance digital interfaces.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          
+          <!-- Service Card 1 -->
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-badge">01</span>
+              <div class="service-icon-box" aria-hidden="true">&#9670;</div>
+            </div>
+            <h3 class="service-name">Web Design</h3>
+            <p class="service-desc">
+              Wireframing intuitive user journeys, establishing visual hierarchy, crafting harmonious typography systems, and designing thoughtful component libraries.
+            </p>
+            <ul class="service-features">
+              <li>&bull; Information Architecture</li>
+              <li>&bull; Typography &amp; Spacing Scales</li>
+              <li>&bull; User Journey Mapping</li>
+            </ul>
+          </article>
+
+          <!-- Service Card 2 -->
+          <article class="service-card service-card-featured">
+            <div class="service-card-top">
+              <span class="service-badge highlight">02 / CORE</span>
+              <div class="service-icon-box highlight" aria-hidden="true">&#9672;</div>
+            </div>
+            <h3 class="service-name">Frontend Development</h3>
+            <p class="service-desc">
+              Building robust user interfaces using standard semantic HTML5, modern CSS3 layout engines (Flexbox &amp; CSS Grid), and lightweight vanilla JavaScript.
+            </p>
+            <ul class="service-features">
+              <li>&bull; Semantic HTML5 Structure</li>
+              <li>&bull; Modern CSS Custom Properties</li>
+              <li>&bull; Clean Vanilla JavaScript</li>
+            </ul>
+          </article>
+
+          <!-- Service Card 3 -->
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-badge">03</span>
+              <div class="service-icon-box" aria-hidden="true">&#9671;</div>
+            </div>
+            <h3 class="service-name">Responsive Design</h3>
+            <p class="service-desc">
+              Ensuring pixel-accurate, comfortable experiences across all viewport widths from ultra-compact smartphones (375px) up to high-resolution widescreen monitors.
+            </p>
+            <ul class="service-features">
+              <li>&bull; Fluid Grid Systems</li>
+              <li>&bull; Comfortable Touch Targets</li>
+              <li>&bull; Zero Horizontal Overflow</li>
+            </ul>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. PORTFOLIO SECTION -->
+    <section class="section section-portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow-badge">CONCEPT DEMONSTRATIONS</span>
+          <h2 class="section-title" id="portfolio-title">Illustrative Project Entries.</h2>
+          <p class="section-subtitle">
+            Demonstration project concepts illustrating different layout paradigms, interactive behaviors, and navigation structures across the internship.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+          <!-- Entry 1 -->
+          <article class="portfolio-entry">
+            <div class="entry-header">
+              <span class="entry-category">EDITORIAL DESIGN</span>
+              <span class="entry-tag">TASK 1 CONCEPT</span>
+            </div>
+            <h3 class="entry-title">Personal Developer Portfolio</h3>
+            <p class="entry-desc">
+              An editorial portfolio featuring asymmetric layouts, condensed typography, dark technical arsenal cards, and a dual-internship career timeline.
+            </p>
+            <div class="entry-tech-tags">
+              <span>HTML5</span>
+              <span>CSS Grid</span>
+              <span>Vanilla JS</span>
+            </div>
+            <div class="entry-footer">
+              <span class="entry-status">&bull; Academic Implementation</span>
+            </div>
+          </article>
+
+          <!-- Entry 2 -->
+          <article class="portfolio-entry entry-featured">
+            <div class="entry-header">
+              <span class="entry-category highlight">FASHION E-COMMERCE</span>
+              <span class="entry-tag highlight">TASK 2 CONCEPT</span>
+            </div>
+            <h3 class="entry-title">E-Commerce Product Page</h3>
+            <p class="entry-desc">
+              A premium orange fashion campaign website for EMBER / STREET featuring floating hero jacket stage, interactive spec tabs, multi-angle gallery, and slide-over cart drawer.
+            </p>
+            <div class="entry-tech-tags">
+              <span>CSS Architecture</span>
+              <span>Cart State Manager</span>
+              <span>Quick View Modal</span>
+            </div>
+            <div class="entry-footer">
+              <span class="entry-status">&bull; Academic Implementation</span>
+            </div>
+          </article>
+
+          <!-- Entry 3 -->
+          <article class="portfolio-entry">
+            <div class="entry-header">
+              <span class="entry-category">WEB APPLICATION</span>
+              <span class="entry-tag">TASK 6 PREVIEW</span>
+            </div>
+            <h3 class="entry-title">Interactive Web Application</h3>
+            <p class="entry-desc">
+              An upcoming stateful web application focusing on rich client-side DOM manipulation, reactive controls, and interactive data visualization.
+            </p>
+            <div class="entry-tech-tags">
+              <span>DOM Manipulation</span>
+              <span>Event Handling</span>
+              <span>UI Components</span>
+            </div>
+            <div class="entry-footer">
+              <span class="entry-status">&bull; Concept Demonstration</span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. CONTACT SECTION -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="eyebrow-badge">GET IN TOUCH</span>
+          <h2 class="section-title" id="contact-title">Let's Get in Touch.</h2>
+          <p class="section-subtitle">
+            Demonstration contact interface designed with accessible form markup, focus management, and immediate client-side feedback.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Left: Contact Details Presentation -->
+          <div class="contact-info-panel">
+            <div class="info-group">
+              <h3 class="info-group-title">Internship Details</h3>
+              <p class="info-desc">
+                SaiKet Systems Web Development Internship demonstration project.
+              </p>
+            </div>
+
+            <div class="info-items-list">
+              <div class="info-item">
+                <span class="info-label">Candidate Name</span>
+                <span class="info-val">Sanskar Ravindra Bandekar</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Candidate Reference ID</span>
+                <span class="info-val"><code>SKS/A2/C168188</code></span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Current Task</span>
+                <span class="info-val">Task 3: Navigation Menu</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Work Mode &amp; Location</span>
+                <span class="info-val">Remote &bull; Mumbai, India</span>
+              </div>
+            </div>
+
+            <div class="contact-note">
+              <span class="note-icon" aria-hidden="true">&bull;</span>
+              <p>This form demonstrates semantic client-side HTML form handling. No real commercial emails are dispatched.</p>
+            </div>
+          </div>
+
+          <!-- Right: Basic Contact Form -->
+          <div class="contact-form-panel">
+            <form class="contact-form" id="contact-form" novalidate>
+              
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Full Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. Sanskar Bandekar" required autocomplete="name">
+                <span class="field-error" id="name-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email Address <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="e.g. student@saiketsystems.demo" required autocomplete="email">
+                <span class="field-error" id="email-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="contact-message" name="message" class="form-textarea" rows="4" placeholder="Type your message or navigation feedback here..." required></textarea>
+                <span class="field-error" id="message-error" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                <span>SEND MESSAGE</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <p class="form-footnote">Demonstration Form &bull; Client-Side Validation Only</p>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      
+      <div class="footer-brand-col">
+        <a href="#home" class="brand-logo footer-logo">
+          <span class="logo-text">NAV</span>
+          <span class="logo-accent">/</span>
+          <span class="logo-sub">STUDIO</span>
+        </a>
+        <p class="footer-tagline">
+          Clean, accessible, and structured navigation menu demonstration website.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Quick Links">
+        <span class="footer-nav-title">Page Navigation</span>
+        <ul class="footer-nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-academic-col">
+        <span class="footer-nav-title">Academic Context</span>
+        <p class="footer-academic-desc">
+          SaiKet Systems Web Development Internship &bull; Task 3 Deliverable.
+        </p>
+        <a href="#home" class="back-to-top-link" id="back-to-top">
+          <span>BACK TO TOP</span>
+          <span class="arrow-up" aria-hidden="true">&uarr;</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container bottom-bar-container">
+        <p>&copy; 2026 <strong>NAV/STUDIO</strong> &bull; Developed by Sanskar Ravindra Bandekar (<code>SKS/A2/C168188</code>)</p>
+        <p class="bottom-demo-tag">Demonstration Project &bull; Semantic HTML &amp; CSS</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
